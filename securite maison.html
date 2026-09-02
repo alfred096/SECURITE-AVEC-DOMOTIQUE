@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureHome - Projet de Domotique</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #38bdf8;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar .logo {
+            font-size: 1.8em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar ul li a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+        }
+
+        .hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(
+                135deg,
+                #0f172a 0%,
+                #1e293b 50%,
+                #312e81 100%
+            );
+            border-bottom: 1px solid #334155;
+        }
+
+        .hero img {
+            max-width: 250px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin: 0;
+            background: linear-gradient(135deg, #38bdf8, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #94a3b8;
+            margin: 10px 0 30px 0;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: #ffffff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .hero .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            scroll-margin-top: 80px;
+        }
+
+        section {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        section h2 {
+            margin-top: 0;
+            font-size: 2em;
+            background: linear-gradient(135deg, #38bdf8, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            display: inline-block;
+            border-bottom: 2px solid #38bdf8;
+            padding-bottom: 10px;
+        }
+
+        section p {
+            color: #cbd5e1;
+            font-size: 1.1em;
+        }
+
+        ul.features {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.features li {
+            background: #334155;
+            margin-bottom: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 5px solid #38bdf8;
+            color: #e2e8f0;
+            font-size: 1.05em;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(250px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .contact-info .contact-card {
+            background: #334155;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .contact-info .contact-card h3 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+
+        .contact-info .contact-card a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info .contact-card a:hover {
+            color: #a78bfa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #1e293b;
+            color: #94a3b8;
+            border-top: 1px solid #334155;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero img {
+                max-width: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SecureHome</div>
+
+        <ul>
+            <li>
+                <a href="#accueil">Accueil</a>
+            </li>
+
+            <li>
+                <a href="#apropos">À propos</a>
+            </li>
+
+            <li>
+                <a href="#prestations">Prestations</a>
+            </li>
+
+            <li>
+                <a href="#description">Description</a>
+            </li>
+
+            <li>
+                <a href="#contacts">Contacts</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="hero" id="accueil">
+
+        <img
+            src="https://i.imgur.com/placeholder.png"
+            alt="Logo SecureHome"
+        >
+
+        <h1>SecureHome</h1>
+
+        <p>
+            Système de Sécurité & Domotique Autonome
+        </p>
+
+        <a href="#apropos" class="btn">
+            Découvrir le Projet
+        </a>
+
+    </div>
+
+    <div class="container">
+
+        <section id="apropos">
+
+            <h2>À propos</h2>
+
+            <p>
+                <strong>SecureHome</strong> est un système de sécurité
+                intelligent et 100% autonome, créé dans le cadre du
+                Nyosha Afrika Hackathon par
+                <strong>Kyalemaninwa Wabenga Alfred</strong>.
+                Il ne dépend pas d'Internet : il crée son propre réseau
+                Wi-Fi local (Access Point) pour garantir une sécurité
+                maximale et une confidentialité totale.
+            </p>
+
+            <p>
+                Le système combine un contrôle manuel
+                (boutons physiques) et un contrôle à distance via
+                une interface web accessible sur téléphone ou ordinateur.
+                Il est conçu pour protéger les maisons et les commerces
+                contre les intrusions.
+            </p>
+
+        </section>
+
+        <section id="prestations">
+
+            <h2>Prestations</h2>
+
+            <ul class="features">
+
+                <li>
+                    ✅ <strong>Contrôle à distance :</strong>
+                    Interface web locale pour allumer/éteindre les lampes,
+                    ouvrir/fermer la porte.
+                </li>
+
+                <li>
+                    ✅ <strong>Alarme sonore :</strong>
+                    Buzzer qui se déclenche automatiquement lors
+                    d'une intrusion.
+                </li>
+
+                <li>
+                    ✅ <strong>Surveillance environnementale :</strong>
+                    Mesure de la température et de la lumière via
+                    des capteurs.
+                </li>
+
+                <li>
+                    ✅ <strong>Autonomie totale :</strong>
+                    Fonctionne sans Internet, sans abonnement,
+                    avec une simple alimentation électrique.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <section id="description">
+
+            <h2>Description</h2>
+
+            <p>
+                Le projet est basé sur un microcontrôleur
+                <strong>ESP32</strong> (module WROOM-32) qui gère
+                tous les capteurs et actionneurs.
+                Il utilise le mode "Access Point" pour créer
+                un réseau Wi-Fi privé, permettant à l'utilisateur
+                de contrôler le système via un navigateur web
+                en tapant simplement une adresse IP
+                (ex: 192.168.4.1).
+            </p>
+
+            <p>
+                Grâce à son architecture modulaire, le système
+                peut être facilement étendu avec de nouveaux
+                capteurs ou actionneurs (caméra, capteur de fumée,
+                etc.) pour répondre aux besoins spécifiques
+                de chaque utilisateur.
+            </p>
+
+        </section>
+
+        <section id="contacts">
+
+            <h2>Contacts & Liens</h2>
+
+            <div class="contact-info">
+
+                <div class="contact-card">
+
+                    <h3>📧 Email</h3>
+
+                    <a href="mailto:alfredalphonso09@gmail.com">
+                        alfredalphonso09@gmail.com
+                    </a>
+
+                </div>
+
+                <div class="contact-card">
+
+                    <h3>📞 Téléphone</h3>
+
+                    <a href="tel:+243961211948">
+                        +243 961 211 948
+                    </a>
+
+                </div>
+
+                <div class="contact-card">
+
+                    <h3>📚 GitHub</h3>
+
+                    <a
+                        href="https://github.com/kyalemaninwa"
+                        target="_blank"
+                    >
+                        kyalemaninwa
+                    </a>
+
+                </div>
+
+                <div class="contact-card">
+
+                    <h3>🌐 Site Web</h3>
+
+                    <a
+                        href="https://kyalemaninwa.github.io"
+                        target="_blank"
+                    >
+                        kyalemaninwa.github.io
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+
+        <p>
+            © 2026 SecureHome |
+            Kyalemaninwa Wabenga Alfred |
+            Projet réalisé dans le cadre du
+            Nyosha Afrika Hackathon
+        </p>
+
+    </footer>
+
+</body>
+</html>
